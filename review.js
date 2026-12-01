@@ -4,7 +4,7 @@ var REVIEW_ENDPOINT = ''; // Set to the URL that receives the review (POST JSON)
   var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
   var order = (q.get('o') || '').trim().slice(0, 80), plan = (q.get('p') || '').trim().slice(0, 120);
-  if (!order) { $('nolink').hidden = false; return; }
+  if (!order || !REVIEW_ENDPOINT) { $('nolink').hidden = false; return; } // form stays closed until the review backend is connected
   $('form').hidden = false;
   $('badgeTxt').textContent = 'Verified purchase' + (plan ? ': ' + plan : '');
   var stars = 0, box = $('stars'), btns = [];
