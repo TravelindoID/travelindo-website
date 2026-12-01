@@ -2,23 +2,24 @@
 (function () {
   var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   var UI = {
-    en: ['What our customers say', 'out of 5', 'ratings', 'Translated from Indonesian', 'Shopee store rating', 'Verified buyer'],
-    id: ['Kata pelanggan kami', 'dari 5', 'penilaian', '', 'Rating toko Shopee', 'Pembeli terverifikasi'],
-    de: ['Das sagen unsere Kunden', 'von 5', 'Bewertungen', 'Aus dem Indonesischen übersetzt', 'Shopee-Shopbewertung', 'Verifizierter Käufer'],
-    es: ['Lo que dicen nuestros clientes', 'de 5', 'valoraciones', 'Traducido del indonesio', 'Valoración de la tienda en Shopee', 'Comprador verificado'],
-    fr: ['Ce que disent nos clients', 'sur 5', 'avis', 'Traduit de l\u2019indonésien', 'Note de la boutique Shopee', 'Acheteur vérifié'],
-    it: ['Cosa dicono i nostri clienti', 'su 5', 'valutazioni', 'Tradotto dall\u2019indonesiano', 'Valutazione del negozio su Shopee', 'Acquirente verificato'],
-    ja: ['お客様の声', '5点満点', '件の評価', 'インドネシア語から翻訳', 'Shopeeストア評価', '購入者確認済み'],
-    ko: ['고객 후기', '5점 만점', '개 평가', '인도네시아어에서 번역됨', 'Shopee 스토어 평점', '구매 확인'],
-    zh: ['客户评价', '满分5分', '条评价', '译自印尼语', 'Shopee 店铺评分', '已验证买家']
+    en: ['What our customers say', 'out of 5', 'ratings', 'Translated from Indonesian', 'Shopee store rating', 'Verified buyer', 'Original language', '%n verified reviews on Travelindo'],
+    id: ['Kata pelanggan kami', 'dari 5', 'penilaian', '', 'Rating toko Shopee', 'Pembeli terverifikasi', 'Bahasa asli', '%n ulasan terverifikasi di Travelindo'],
+    de: ['Das sagen unsere Kunden', 'von 5', 'Bewertungen', 'Aus dem Indonesischen übersetzt', 'Shopee-Shopbewertung', 'Verifizierter Käufer', 'Originalsprache', '%n verifizierte Bewertungen bei Travelindo'],
+    es: ['Lo que dicen nuestros clientes', 'de 5', 'valoraciones', 'Traducido del indonesio', 'Valoración de la tienda en Shopee', 'Comprador verificado', 'Idioma original', '%n opiniones verificadas en Travelindo'],
+    fr: ['Ce que disent nos clients', 'sur 5', 'avis', 'Traduit de l\u2019indonésien', 'Note de la boutique Shopee', 'Acheteur vérifié', 'Langue d\u2019origine', '%n avis vérifiés sur Travelindo'],
+    it: ['Cosa dicono i nostri clienti', 'su 5', 'valutazioni', 'Tradotto dall\u2019indonesiano', 'Valutazione del negozio su Shopee', 'Acquirente verificato', 'Lingua originale', '%n recensioni verificate su Travelindo'],
+    ja: ['お客様の声', '5点満点', '件の評価', 'インドネシア語から翻訳', 'Shopeeストア評価', '購入者確認済み', '原文', 'Travelindoの購入者確認済みレビュー%n件'],
+    ko: ['고객 후기', '5점 만점', '개 평가', '인도네시아어에서 번역됨', 'Shopee 스토어 평점', '구매 확인', '원문', 'Travelindo 구매 확인 후기 %n개'],
+    zh: ['客户评价', '满分5分', '条评价', '译自印尼语', 'Shopee 店铺评分', '已验证买家', '原文', 'Travelindo 已验证评价 %n 条']
   };
   var U = UI[lang] || UI.en;
   var isPhone = window.matchMedia && window.matchMedia('(max-width:640px)').matches;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function stars(n) { var s = el('span', 'tl-st'); s.setAttribute('aria-label', n + ' out of 5'); s.textContent = '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); return s; }
-  function build(d, slug) {
+  function build(d, slug, own) {
     var sum = d.summary, list = (d.reviews || []).filter(function (r) { return r && r.stars; });
-    if (!sum && !list.length) return null;
+    own = own || [];
+    if (!sum && !list.length && !own.length) return null;
     if (slug) list.sort(function (a, b) { return (new RegExp(slug.replace(/-/g, '.'), 'i').test(b.product || '') ? 1 : 0) - (new RegExp(slug.replace(/-/g, '.'), 'i').test(a.product || '') ? 1 : 0); });
     var box = el('section', 'tl-rv'); box.setAttribute('aria-label', U[0]);
     var h = el('div', 'tl-rvh'); h.appendChild(el('h2', null, U[0]));
@@ -28,10 +29,21 @@
       s.appendChild(el('span', null, U[1] + (cnt ? ' \u00b7 ' + cnt : '') + (sum.label || sum.source ? ' \u00b7 ' + (sum.label === 'Shopee store rating' ? U[4] : (sum.label || sum.source)) : '')));
       h.appendChild(s);
     }
+    if (own.length >= 5) h.appendChild(el('div', 'tl-rvs', U[7].replace('%n', own.length)));
     box.appendChild(h);
-    if (list.length) {
+    var max = isPhone ? 3 : 4;
+    if (own.length || list.length) {
       var g = el('div', 'tl-rvg');
-      list.slice(0, isPhone ? 3 : 4).forEach(function (r) {
+      own.slice(0, max).forEach(function (r) {
+        var c = el('figure', 'tl-rvc'); c.appendChild(stars(r.stars));
+        if (r.text) c.appendChild(el('blockquote', null, '\u201c' + r.text + '\u201d'));
+        if (r.text && r.lang && r.lang !== lang) c.appendChild(el('div', 'tl-rvn', U[6]));
+        c.appendChild(el('figcaption', null, (r.name || '') + (r.country ? ', ' + r.country : '')));
+        var tags = el('div', 'tl-rvt'); tags.appendChild(el('span', 'v', '\u2713 ' + U[5])); tags.appendChild(el('span', null, 'Travelindo'));
+        if (r.plan_name) tags.appendChild(el('span', null, r.plan_name));
+        c.appendChild(tags); g.appendChild(c);
+      });
+      list.slice(0, Math.max(0, max - own.length)).forEach(function (r) {
         var c = el('figure', 'tl-rvc'); c.appendChild(stars(r.stars));
         var t = r.text && (r.text[lang] || r.text.en), orig = r.text && (r.text.id || r.text.en);
         if (t) c.appendChild(el('blockquote', null, '“' + t + '”'));
@@ -70,8 +82,10 @@
     var shop = !!document.getElementById('pgrid');
     if (!shop && !m) return;
     var slug = m ? m[1] : (location.hash.match(/^#d\/([a-z-]+)/) || [])[1];
-    fetch('/reviews.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (!d) return; var box = build(d, slug); if (!box) return;
+    var pOwn = fetch('/api/reviews').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { return (d && d.items) || []; }).catch(function () { return []; });
+    var pShopee = fetch('/reviews.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    Promise.all([pOwn, pShopee]).then(function (a) {
+      var own = a[0], d = a[1] || {}; var box = build(d, slug, own); if (!box) return;
       css(); var n = 0;
       (function tryPlace() { if (!place(box) && n++ < 20) setTimeout(tryPlace, 150); })();
     }).catch(function () {});
