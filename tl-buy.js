@@ -27,16 +27,22 @@
       'td.tl-bc{text-align:right;white-space:nowrap;width:1%}' +
       'a.tl-b{display:inline-block;background:linear-gradient(90deg,#C026D3,#4F56FF);color:#fff!important;font-weight:700;font-size:14px;padding:8px 14px;border-radius:10px;text-decoration:none!important}' +
       '#tlBar{position:fixed;left:0;right:0;bottom:0;z-index:2147482000;display:flex;align-items:center;gap:12px;justify-content:space-between;' +
-      'padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(15,12,43,.96);border-top:1px solid rgba(255,255,255,.12);' +
+      'padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0F0C2B;border-top:1px solid rgba(255,255,255,.12);' +
       'box-shadow:0 -8px 24px rgba(0,0,0,.35);transform:translateY(110%);transition:transform .25s}' +
       '#tlBar.on{transform:none}#tlBar .p{color:#fff;font-size:14px;line-height:1.2}#tlBar .p b{font-size:19px;color:#FF6B57}' +
       '#tlBar .p s{color:#9A9DB5;font-size:13px;margin-right:4px}#tlBar a{flex:none;background:linear-gradient(90deg,#C026D3,#4F56FF);color:#fff!important;' +
       'font-weight:700;font-size:15px;padding:12px 16px;border-radius:12px;text-decoration:none!important}' +
-      '@media(max-width:520px){.tablewrap table th,.tablewrap table td{padding:9px 6px!important}td.tl-bc{padding-right:4px!important}a.tl-b{padding:8px 11px;font-size:13px}}' +
+      '@media(max-width:520px){.tablewrap{overflow-x:visible}table.tl-pt,table.tl-pt tbody{display:block;width:100%}table.tl-pt tr:not([data-pkg]){display:none}' +
+      'table.tl-pt tr[data-pkg]{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;margin:0 0 10px;padding:12px 14px;border:1px solid var(--border,#DAD8E6);border-radius:14px;background:var(--surface,#FBFAFD)}' +
+      'table.tl-pt tr[data-pkg]:hover td{background:none}table.tl-pt td{border:0!important;padding:0!important;display:block}' +
+      'table.tl-pt td:nth-child(1){grid-column:1;grid-row:1;font-size:17px;font-weight:700}table.tl-pt td:nth-child(2){grid-column:1;grid-row:2;color:var(--muted,#4A4E68);font-size:14px;margin-top:2px}' +
+      'table.tl-pt td.price{grid-column:2;grid-row:1/3;text-align:right;white-space:normal;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 6px;max-width:190px}' +
+      'table.tl-pt td.tl-bc{grid-column:1/3;grid-row:3;width:auto;margin-top:10px;white-space:normal;text-align:center}table.tl-pt a.tl-b{display:block;width:100%;box-sizing:border-box;text-align:center;padding:11px 14px;font-size:15px}}' +
       '@media(min-width:760px){#tlBar{display:none}}body.tl-has-bar{padding-bottom:76px}@media(min-width:760px){body.tl-has-bar{padding-bottom:0}}';
     document.head.appendChild(s);
 
     var rows = document.querySelectorAll('tr[data-pkg]');
+    rows.forEach(function(tr){ var t = tr.closest('table'); if (t) t.classList.add('tl-pt'); });
     rows.forEach(function(tr){
       var pkg = tr.getAttribute('data-pkg'), url = base + '#buy/' + slug + '/' + pkg;
       var td = document.createElement('td'); td.className = 'tl-bc';
@@ -167,10 +173,67 @@
     stores();
   }
 
+  // ---- Floating "Questions? DM us" button (Instagram DM) + FAQ-end line ----
+  var DM = {
+    en: ['Questions? DM us', 'DM us'], id: ['Ada pertanyaan? DM kami', 'DM kami'], de: ['Fragen? DM an uns', 'DM an uns'],
+    es: ['¿Dudas? Escríbenos', 'Escríbenos'], fr: ['Questions ? Écrivez-nous', 'Écrivez-nous'], it: ['Domande? Scrivici in DM', 'Scrivici'],
+    ja: ['ご質問はDMへ', 'DM'], ko: ['궁금한 점은 DM으로', 'DM 보내기'], zh: ['有问题？私信我们', '私信我们']
+  };
+  var FAQLINE = {
+    en: ['Still have a question? Send us a DM on ', ' or email ', '.'], id: ['Masih ada pertanyaan? Kirim DM ke kami di ', ' atau email ', '.'],
+    de: ['Noch eine Frage? Schreiben Sie uns eine DM auf ', ' oder per E-Mail an ', '.'], es: ['¿Todavía tienes dudas? Envíanos un DM en ', ' o escribe a ', '.'],
+    fr: ['Une autre question ? Envoyez-nous un DM sur ', ' ou écrivez à ', '.'], it: ['Hai ancora domande? Mandaci un DM su ', ' oppure scrivi a ', '.'],
+    ja: ['まだご不明な点がありますか？', ' のDM、または ', ' までご連絡ください。'], ko: ['아직 궁금한 점이 있나요? ', '으로 DM을 보내거나 ', ' 으로 이메일을 보내 주세요.'],
+    zh: ['还有问题吗？请在 ', ' 私信我们，或发送邮件至 ', '。']
+  };
+  var IG_URL = 'https://ig.me/m/travelindo_com', MAIL = 'cs@hotelmurah.com';
+  function igPath(){ for (var i = 0; i < STORES.length; i++) if (STORES[i].name === 'Instagram') return STORES[i].path; return ''; }
+  function dmButton(){
+    if (document.getElementById('tlDm')) return;
+    css('#tlDm{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147481000;display:inline-flex;align-items:center;gap:8px;height:42px;box-sizing:border-box;padding:0 16px 0 12px;' +
+      'border-radius:999px;background:var(--surface,#FBFAFD);color:var(--ink,#15172B)!important;border:1px solid var(--border,#DAD8E6);box-shadow:0 6px 20px rgba(15,12,43,.22);' +
+      'font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none!important;transition:bottom .25s,opacity .2s}' +
+      '#tlDm:hover{filter:brightness(.97)}#tlDm svg{flex:none;color:#E4405F}#tlDm .s{display:none}#tlDm.hide{opacity:0;pointer-events:none}' +
+      'body:has(dialog[open]) #tlDm{display:none}' +
+      '@media(max-width:759px){#tlDm{height:38px;padding:0 13px 0 10px;font-size:13px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}#tlDm .l{display:none}#tlDm .s{display:inline}' +
+      '#tlBar.on ~ #tlDm{bottom:calc(88px + env(safe-area-inset-bottom))}}' +
+      '.tl-faqmore{margin:22px 0 0;font-size:15px;line-height:1.5;color:var(--muted,#4A4E68)}.tl-faqmore a{color:var(--link,inherit);text-decoration:underline;font-weight:600}');
+    var t = DM[lang] || DM.en;
+    var a = document.createElement('a'); a.id = 'tlDm'; a.href = IG_URL; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Instagram: ' + t[0]);
+    a.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="' + igPath() + '"/></svg><span class="l"></span><span class="s"></span>';
+    a.querySelector('.l').textContent = t[0]; a.querySelector('.s').textContent = t[1];
+    document.body.appendChild(a);
+    // step aside while it would sit on top of a Buy button
+    var busy = false;
+    function check(){
+      busy = false;
+      var r = a.getBoundingClientRect(), hit = false, els = document.querySelectorAll('a.tl-b,.plan .buy,#tlBar a');
+      for (var i = 0; i < els.length && !hit; i++) {
+        var b = els[i].getBoundingClientRect();
+        if (b.width && b.bottom > r.top - 6 && b.top < r.bottom + 6 && b.right > r.left - 6 && b.left < r.right + 6) hit = true;
+      }
+      a.classList.toggle('hide', hit);
+    }
+    function sched(){ if (!busy) { busy = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', sched, { passive: true }); window.addEventListener('resize', sched); setInterval(sched, 700); sched();
+  }
+  function faqLine(){
+    if (document.querySelector('.tl-faqmore')) return;
+    var host = document.querySelector('#faq .faq-groups') || document.getElementById('faq');
+    if (!host) { var d = document.querySelectorAll('details'); host = d.length ? d[d.length - 1].parentNode : null; }
+    if (!host) return;
+    var f = FAQLINE[lang] || FAQLINE.en, p = document.createElement('p'); p.className = 'tl-faqmore';
+    var ig = document.createElement('a'); ig.href = IG_URL; ig.target = '_blank'; ig.rel = 'noopener'; ig.textContent = 'Instagram (@travelindo_com)';
+    var ml = document.createElement('a'); ml.href = 'mailto:' + MAIL; ml.textContent = MAIL;
+    p.appendChild(document.createTextNode(f[0])); p.appendChild(ig); p.appendChild(document.createTextNode(f[1])); p.appendChild(ml); p.appendChild(document.createTextNode(f[2]));
+    host.parentNode.insertBefore(p, host.nextSibling);
+  }
+
   function start(){
     fixNets();
     landing();
     extras();
+    dmButton(); faqLine();
     if (document.getElementById('pgrid')) { shopBuy(); window.addEventListener('hashchange', shopBuy); }
     try { new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if (n.nodeType === 1) fixNets(n); else if (n.nodeType === 3 && n.parentNode) fixNets(n.parentNode); }); }); })
       .observe(document.body, { childList: true, subtree: true }); } catch (e) {}
