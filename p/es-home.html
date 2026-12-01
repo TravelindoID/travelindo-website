@@ -13,7 +13,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Travelindo eSIM – Datos para viajar a Japón, Tailandia, Europa y más</title>
+<title>Travelindo eSIM – Datos para viajar a Bali, Japón, Tailandia, Europa y más</title>
 <script src="/i18n/currency.js"></script>
 <script src="/i18n/picker.js" defer></script>
 <link rel="canonical" href="https://travelindoesim.com/es/">
@@ -46,7 +46,7 @@
 <meta name="theme-color" content="#183C9C">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Travelindo">
-<meta property="og:title" content="Travelindo eSIM – Datos para viajar a Japón, Tailandia, Europa y más">
+<meta property="og:title" content="Travelindo eSIM – Datos para viajar a Bali, Japón, Tailandia, Europa y más">
 <meta property="og:description" content="eSIM de viaje prepago para 13 países, además de planes Asia, Europa y Global. Paga en dos minutos, recibe tu código QR por email y conserva tu SIM.">
 <meta property="og:url" content="https://travelindoesim.com/es/">
 <meta property="og:image" content="https://travelindoesim.com/og-image.png">
@@ -285,6 +285,10 @@ dialog::backdrop{background:rgba(10,12,40,.6)}
 .co-head .flag{width:44px;height:33px}
 .co-head .t{font-weight:700;font-size:16px;line-height:1.3}
 .co-head .s{font-size:14px;color:var(--muted)}
+.co-local{margin:0;padding:10px 20px 0;font-size:13px;line-height:1.4;color:var(--muted)}.co-local:empty{display:none}
+.plan .pick{align-self:flex-start;margin:0 0 6px;font:700 11.5px 'Plus Jakarta Sans',sans-serif;color:#fff;background:var(--good);border-radius:999px;padding:3px 10px;line-height:1.3}
+.plan.recd{border-color:var(--good)}
+.planguide{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
 .co-head .p{margin-left:auto;font:700 24px 'Space Grotesk',sans-serif;color:var(--price)}
 .co-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:22px;cursor:pointer;display:none}
 .co-body{padding:18px 20px 20px}
@@ -402,6 +406,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.dest,.plan{transition:none}}
 </style>
 <script src="/tl-pixel.js" defer></script>
+<script>(function(){try{var h=location.hash,d=document.documentElement;if(/^#(d|buy)\//.test(h)){d.classList.add('tl-deep','tl-boot');setTimeout(function(){d.classList.remove('tl-boot')},5000);addEventListener('hashchange',function(){if(!/^#(d|buy)\//.test(location.hash))d.classList.remove('tl-deep','tl-boot')})}}catch(e){}})()</script><style>html.tl-deep .hero,html.tl-deep #gridView{display:none}html.tl-boot main>section:not(#plans){display:none}</style>
 </head>
 <body>
 
@@ -490,6 +495,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
         <ul class="perks"><li>QR code by email within 2 hours</li><li>Install before you fly</li><li>Keep your home SIM</li></ul>
         <div class="tabs" role="tablist" id="tabs" aria-label="Plan type"></div>
         <div class="pgrid" id="pgrid"></div>
+        <p class="planguide hide" id="planGuide">Rough guide: maps, WhatsApp and rides use about 0.2–0.5 GB a day. Lots of photos and social media: about 1 GB a day.</p>
         <div class="cov hide" id="cov">
           <div class="cov-hd"><h3 id="covTitle"></h3><input id="covQ" type="text" placeholder="Check a country" aria-label="Check if a country is included" autocomplete="off"></div>
           <ul class="cov-list" id="covList"></ul>
@@ -558,7 +564,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
         </div>
         <div>
           <h3 class="fq">Buying and delivery</h3>
-          <details><summary>How do I pay?</summary><p>After you choose a plan and enter your email, you pay on our secure checkout page, powered by Whop. All prices are in US dollars. If your card is in another currency, your bank converts the amount.</p></details>
+          <details><summary>How do I pay?</summary><p>After you choose a plan and enter your email, you pay on our secure checkout page, powered by Whop. Prices on our site are in US dollars. At checkout you pay in your local currency (for example Australian dollars), converted by our payment provider Whop.</p></details>
           <details><summary>When will I get my eSIM?</summary><p>Your QR code and installation steps arrive by email at the address you use at checkout<span id="deliveryFaq"></span>. The email comes from our eSIM provider, eSIMs Cloud (get@esims.cloud), so check your spam or promotions folder if you can't see it. Lost your QR code? Contact us and we'll help you.</p></details>
           <details><summary>When does my plan start?</summary><p>Your plan's days usually start counting when the eSIM first connects to a network at your destination, not when you buy or install it. So you can buy and install it a few days before you fly.</p></details>
           <details><summary>Can I keep my WhatsApp and home number?</summary><p>Yes. Your regular SIM stays in your phone. The eSIM only handles mobile data, so WhatsApp keeps your usual number, and you can still receive texts on your home SIM (your home carrier may charge for roaming calls and texts).</p></details>
@@ -611,6 +617,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
     <div><div class="t" id="coTitle"></div><div class="s" id="coSub"></div></div>
     <div class="p" id="coPrice"></div>
   </div>
+  <p class="co-local" id="coLocal"></p>
   <form class="co-body" id="coForm" novalidate>
     <p class="curNote hide" style="margin:0 0 10px;color:var(--muted)"></p>
     <h3>Almost done</h3>
@@ -1557,26 +1564,31 @@ function travelindoStart(LIVE){
   var minAll = all.length ? Math.min.apply(null, all.map(function(p){ return p.price; })) : 0;
   $('minAll').textContent = money(minAll);
   document.querySelectorAll('.minAllTxt').forEach(function(x){ x.textContent = money(minAll); });
-  dests.filter(function(d){ return d.kind === 'local'; }).slice(0, 6).forEach(function(d){
+  var locals = dests.filter(function(d){ return d.kind === 'local'; }), bali = bySlug['indonesia'];
+  (bali ? [bali] : []).concat(locals.filter(function(d){ return d !== bali; }).slice(0, 6)).forEach(function(d){
     var b = el('button', 'chip'); b.type = 'button'; b.appendChild(flagImg(d)); b.appendChild(document.createTextNode(d.name));
+    if (d === bali) b.appendChild(document.createTextNode(' (Bali)'));
     b.addEventListener('click', function(){ location.hash = 'd/' + d.slug; });
     $('chips').appendChild(b);
   });
   (function deal(){
-    var d = bySlug['thailand'] || dests[0]; if (!d) { $('deal').classList.add('hide'); return; }
+    var d = bySlug['indonesia'] || bySlug['thailand'] || dests[0], isBali = d.slug === 'indonesia'; if (!d) { $('deal').classList.add('hide'); return; }
     var pick = function(fn){ return d.packages.filter(fn).sort(function(a,b){ return a.price - b.price; })[0]; };
-    var rows = [ pick(function(p){ return p.type === 'fixed' && p.gb === 5 && p.days === 30; }),
+    var rows = isBali ? [ pick(function(p){ return p.type === 'fixed' && p.gb === 1 && p.days === 7; }),
+                 pick(function(p){ return p.type === 'fixed' && p.gb === 3 && p.days === 30; }),
+                 pick(function(p){ return p.type === 'fixed' && p.gb === 10 && p.days === 30; }) ].filter(Boolean)
+                 : [ pick(function(p){ return p.type === 'fixed' && p.gb === 5 && p.days === 30; }),
                  pick(function(p){ return p.type === 'unlimited' && p.days === 7; }),
                  pick(function(p){ return p.type === 'fixed'; }) ].filter(Boolean)
                  .filter(function(p, i, a){ return a.indexOf(p) === i; }).slice(0, 3);
     var top = el('div', 'deal-top'); top.appendChild(el('div', 'k', 'Trip plans'));
-    var t = el('div', 't'); t.appendChild(flagImg(d)); t.appendChild(document.createTextNode(d.name)); top.appendChild(t);
+    var t = el('div', 't'); t.appendChild(flagImg(d)); t.appendChild(document.createTextNode(d.name)); if (isBali) t.appendChild(document.createTextNode(' · Bali')); top.appendChild(t);
     var body = el('div', 'deal-body');
     rows.forEach(function(p){
       var r = el('div', 'deal-row');
       var l = el('div'); l.appendChild(el('b', null, p.main)); l.appendChild(el('div', 'dy', p.days + ' days'));
       l.lastChild.style.cssText = 'color:var(--muted);font-size:14px';
-      var pp = el('div', 'pp', money(p.price)); pp.appendChild(el('small', null, money(p.price / p.days) + ' per day'));
+      var pp = el('div', 'pp', money(p.price)); if (!isBali) pp.appendChild(el('small', null, money(p.price / p.days) + ' per day'));
       r.appendChild(l); r.appendChild(pp); body.appendChild(r);
       r.style.cursor = 'pointer'; r.addEventListener('click', function(){ openBuy(d, p); });
     });
@@ -1632,6 +1644,7 @@ function travelindoStart(LIVE){
       var c = el('button', 'plan'); c.type = 'button';
       if (p === bestVal) { c.classList.add('feat'); c.appendChild(el('span', 'badge', 'Best value')); }
       else if (p === cheapest) { c.appendChild(el('span', 'badge alt', 'Lowest price')); }
+      if (d.slug === 'indonesia' && p.type === 'fixed' && p.gb === 3 && p.days === 30) { c.classList.add('recd'); c.appendChild(el('span', 'pick', 'Our pick for a 1–2 week trip')); }
       c.appendChild(el('span', 'gb', p.main));
       if (p.extra) c.appendChild(el('span', 'extra', '+ ' + p.extra));
       c.appendChild(el('span', 'dy', p.days + ' days'));
@@ -1643,6 +1656,7 @@ function travelindoStart(LIVE){
       c.addEventListener('click', function(){ openBuy(d, p); });
       grid.appendChild(c);
     });
+    $('planGuide').classList.toggle('hide', !(d.slug === 'indonesia' && tab === 'fixed'));
     renderCoverage(d);
     var cross = $('cross'); cross.textContent = '';
     var x = d.cross && bySlug[d.cross];
@@ -1691,6 +1705,16 @@ function travelindoStart(LIVE){
   /* ---- checkout (one screen) ---- */
   var sel = null;
   var tlAd = function(x){ return { value: Number(x.p.price), currency: 'USD', content_ids: [String(x.p.id)], content_name: x.d.name + ' ' + x.p.main, content_type: 'product', num_items: 1 }; };
+  /* local-currency note: Whop charges in the buyer's own currency. Country comes from Cloudflare (window.TL_COUNTRY), rates from the same source as the currency picker. */
+  var CC = { AU:'AUD', NZ:'NZD', GB:'GBP', US:'USD', ID:'IDR', SG:'SGD', MY:'MYR', JP:'JPY', KR:'KRW', CN:'CNY' };
+  'AT BE BG HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES AD MC SM VA ME XK'.split(' ').forEach(function(c){ CC[c] = 'EUR'; });
+  function showLocal(usd){
+    var n = $('coLocal'), code = CC[String(window.TL_COUNTRY || '').toUpperCase()];
+    if (!code || code === 'USD') { n.textContent = 'Prices in US dollars'; return; }
+    n.textContent = 'You pay in your local currency at checkout';
+    if (!window.TLC || !TLC.quote) return;
+    TLC.quote(usd, code).then(function(s){ if (s && sel && sel.p.price === usd) n.textContent = 'You pay in your local currency at checkout (about ' + s + ')'; });
+  }
   function openBuy(d, p){
     sel = { d: d, p: p };
     if (window.tlTrack) tlTrack('AddToCart', tlAd(sel));
@@ -1698,6 +1722,7 @@ function travelindoStart(LIVE){
     $('coTitle').textContent = d.name + ' · ' + p.main;
     $('coSub').textContent = p.days + ' days' + (p.extra ? ' · + ' + p.extra : '');
     $('coPrice').textContent = money(p.price);
+    showLocal(p.price);
     $('coErr').textContent = '';
     var go = $('coGo');
     go.textContent = (whopPlan(p) || CONFIG.checkoutUrls[p.id]) ? 'Continue to payment · ' + money(p.price) : 'Continue · ' + money(p.price);
@@ -2007,7 +2032,7 @@ function travelindoStart(LIVE){
   $('leaveDialog').addEventListener('click', function(e){ if (e.target === this) this.close(); });
 
   $('year').textContent = new Date().getFullYear();
-  renderGrid(); route();
+  renderGrid(); route(); document.documentElement.classList.remove('tl-boot');
   /* ---- back from an off-site payment step (bank page / 3-D Secure) ---- */
   (function(){
     var q = new URLSearchParams(location.search), pay = q.get('payment'), st = (q.get('status') || '').toLowerCase();
