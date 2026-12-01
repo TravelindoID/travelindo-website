@@ -1,0 +1,80 @@
+/* Travelindo: "What our customers say" box from /reviews.json. Shows nothing if there is no content. */
+(function () {
+  var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+  var UI = {
+    en: ['What our customers say', 'out of 5', 'ratings', 'Translated from Indonesian', 'Shopee store rating', 'Verified buyer'],
+    id: ['Kata pelanggan kami', 'dari 5', 'penilaian', '', 'Rating toko Shopee', 'Pembeli terverifikasi'],
+    de: ['Das sagen unsere Kunden', 'von 5', 'Bewertungen', 'Aus dem Indonesischen übersetzt', 'Shopee-Shopbewertung', 'Verifizierter Käufer'],
+    es: ['Lo que dicen nuestros clientes', 'de 5', 'valoraciones', 'Traducido del indonesio', 'Valoración de la tienda en Shopee', 'Comprador verificado'],
+    fr: ['Ce que disent nos clients', 'sur 5', 'avis', 'Traduit de l\u2019indonésien', 'Note de la boutique Shopee', 'Acheteur vérifié'],
+    it: ['Cosa dicono i nostri clienti', 'su 5', 'valutazioni', 'Tradotto dall\u2019indonesiano', 'Valutazione del negozio su Shopee', 'Acquirente verificato'],
+    ja: ['お客様の声', '5点満点', '件の評価', 'インドネシア語から翻訳', 'Shopeeストア評価', '購入者確認済み'],
+    ko: ['고객 후기', '5점 만점', '개 평가', '인도네시아어에서 번역됨', 'Shopee 스토어 평점', '구매 확인'],
+    zh: ['客户评价', '满分5分', '条评价', '译自印尼语', 'Shopee 店铺评分', '已验证买家']
+  };
+  var U = UI[lang] || UI.en;
+  var isPhone = window.matchMedia && window.matchMedia('(max-width:640px)').matches;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function stars(n) { var s = el('span', 'tl-st'); s.setAttribute('aria-label', n + ' out of 5'); s.textContent = '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); return s; }
+  function build(d, slug) {
+    var sum = d.summary, list = (d.reviews || []).filter(function (r) { return r && r.stars; });
+    if (!sum && !list.length) return null;
+    if (slug) list.sort(function (a, b) { return (new RegExp(slug.replace(/-/g, '.'), 'i').test(b.product || '') ? 1 : 0) - (new RegExp(slug.replace(/-/g, '.'), 'i').test(a.product || '') ? 1 : 0); });
+    var box = el('section', 'tl-rv'); box.setAttribute('aria-label', U[0]);
+    var h = el('div', 'tl-rvh'); h.appendChild(el('h2', null, U[0]));
+    if (sum && sum.rating) {
+      var s = el('div', 'tl-rvs'); s.appendChild(stars(Math.round(sum.rating))); s.appendChild(el('b', null, String(sum.rating)));
+      var cnt = sum.count ? (lang === 'ja' || lang === 'ko' || lang === 'zh' ? sum.count + U[2] : sum.count + ' ' + U[2]) : '';
+      s.appendChild(el('span', null, U[1] + (cnt ? ' \u00b7 ' + cnt : '') + (sum.label || sum.source ? ' \u00b7 ' + (sum.label === 'Shopee store rating' ? U[4] : (sum.label || sum.source)) : '')));
+      h.appendChild(s);
+    }
+    box.appendChild(h);
+    if (list.length) {
+      var g = el('div', 'tl-rvg');
+      list.slice(0, isPhone ? 3 : 4).forEach(function (r) {
+        var c = el('figure', 'tl-rvc'); c.appendChild(stars(r.stars));
+        var t = r.text && (r.text[lang] || r.text.en), orig = r.text && (r.text.id || r.text.en);
+        if (t) c.appendChild(el('blockquote', null, '“' + t + '”'));
+        if (t && r.text && r.text.id && t !== r.text.id && U[3]) c.appendChild(el('div', 'tl-rvn', U[3]));
+        c.appendChild(el('figcaption', null, (r.name || '') + (r.country ? ', ' + r.country : '')));
+        var tags = el('div', 'tl-rvt'); if (r.verified) tags.appendChild(el('span', 'v', '✓ ' + U[5]));
+        if (r.source) tags.appendChild(el('span', null, r.source));
+        if (r.product) tags.appendChild(el('span', null, r.product));
+        c.appendChild(tags); g.appendChild(c);
+      });
+      box.appendChild(g);
+    }
+    return box;
+  }
+  function css() {
+    var s = document.createElement('style');
+    s.textContent = '.tl-rv{margin:22px 0 8px;padding:18px;border:1px solid var(--border,#E4E3EF);border-radius:16px;background:var(--tint,#F4F2FF);color:var(--ink,#15172B)}' +
+      '.tl-rvh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.tl-rvh h2{font-size:20px;margin:0}' +
+      '.tl-rvs{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted,#4A4E68)}.tl-rvs b{color:var(--ink,#15172B);font-size:16px}' +
+      '.tl-st{color:#F5A623;letter-spacing:2px;font-size:16px}' +
+      '.tl-rvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}' +
+      '.tl-rvc{margin:0;padding:14px;border:1px solid var(--border,#E4E3EF);border-radius:12px;background:var(--surface,#fff)}' +
+      '.tl-rvc blockquote{margin:8px 0;font-size:15px;line-height:1.5}.tl-rvc figcaption{font-size:13px;color:var(--muted,#4A4E68);font-weight:600}' +
+      '.tl-rvn{font-size:12px;color:var(--muted,#4A4E68);margin:-2px 0 6px}.tl-rvt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tl-rvt span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--tint,#F4F2FF);color:var(--link,#183C9C)}' +
+      '.tl-rvt span.v{background:var(--good-bg,#E7F6EE);color:var(--good,#067647)}';
+    document.head.appendChild(s);
+  }
+  function place(box) {
+    var t = document.querySelector('.tl-trust');
+    if (!t) return false;
+    if (document.querySelector('.tl-rv')) return true;
+    t.parentNode.insertBefore(box, t.nextSibling); return true;
+  }
+  function start() {
+    var m = location.pathname.match(/^\/(?:[a-z]{2}\/)?esim\/([a-z-]+)\/?$/);
+    var shop = !!document.getElementById('pgrid');
+    if (!shop && !m) return;
+    var slug = m ? m[1] : (location.hash.match(/^#d\/([a-z-]+)/) || [])[1];
+    fetch('/reviews.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return; var box = build(d, slug); if (!box) return;
+      css(); var n = 0;
+      (function tryPlace() { if (!place(box) && n++ < 20) setTimeout(tryPlace, 150); })();
+    }).catch(function () {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
