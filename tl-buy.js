@@ -112,15 +112,19 @@
   }
 
   // ---- Trust strip (shop destination view + landing pages) and Official Store / social buttons ----
-  var TRUST = ['<a class="tl-star" href="https://shopee.co.id/pthotelmurahtravelindo" target="_blank" rel="noopener"><span class="tl-gold">★</span> 4.8 on Shopee (474 ratings)</a>', 'Works or 100% refund', 'QR code by email within 2 hours', 'Secure checkout by Whop',
+  var TRUST = ['<a class="tl-star" href="https://shopee.co.id/pthotelmurahtravelindo" target="_blank" rel="noopener"><span class="tl-gold">★</span> 4.8 / 5 on Shopee Mall</a>', 'Works or 100% refund', 'QR code by email within 2 hours', 'Secure checkout by Whop',
     'Indonesian company, run by Hotelmurah.com, Jakarta', 'Questions? <a href="mailto:cs@hotelmurah.com">cs@hotelmurah.com</a>'];
   // Add a store/social by adding an entry here. Empty url = not shown.
   var SHOPEE = 'https://shopee.co.id/pthotelmurahtravelindo';
   var STORES = [
-    { name: 'Shopee', url: SHOPEE, color: '#EE4D2D', path: 'M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554zM11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z' },
-    { name: 'Tokopedia', url: 'https://tk.tokopedia.com/ZSs54ttvJ/', color: '#42B549', path: 'M6 8h12l1 13H5L6 8zm3 0V7a3 3 0 0 1 6 0v1h-2V7a1 1 0 0 0-2 0v1H9z' },
+    { name: 'Shopee', label: 'Shopee', pill: 'Mall', sub: 'rate', url: SHOPEE, color: '#EE4D2D', path: 'M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554zM11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z' },
+    { name: 'Tokopedia', label: 'Tokopedia', pill: 'Mall', sub: 'toko', url: 'https://www.tokopedia.com/travelindo-by-hotelmurah', color: '#42B549', path: 'M6 8h12l1 13H5L6 8zm3 0V7a3 3 0 0 1 6 0v1h-2V7a1 1 0 0 0-2 0v1H9z' },
+    { name: 'Blibli', label: 'Blibli', pill: 'Flagship', sub: 'official', url: 'https://www.blibli.com/merchant/travelindo-flagship-store/TRO-70085', color: '#0095DA', path: 'M6 8h12l1 13H5L6 8zm3 0V7a3 3 0 0 1 6 0v1h-2V7a1 1 0 0 0-2 0v1H9z' },
+    // TikTok Shop (Mall): add once the store URL is confirmed. Empty url = not shown.
+    { name: 'TikTok Shop', label: 'TikTok Shop', pill: 'Mall', sub: 'official', url: '', color: '#000000', path: 'M6 8h12l1 13H5L6 8zm3 0V7a3 3 0 0 1 6 0v1h-2V7a1 1 0 0 0-2 0v1H9z' },
     { name: 'Instagram', url: 'https://www.instagram.com/travelindo_com/', color: '#E4405F', path: 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077' },
-    { name: 'TikTok', url: 'https://www.tiktok.com/@travelindo.official', color: '#000000', path: 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z' }
+    { name: 'TikTok', url: 'https://www.tiktok.com/@travelindo.official', color: '#000000', path: 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z' },
+    { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61596466533549', color: '#0866FF', path: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z' }
   ];
   function css(t){ var s = document.createElement('style'); s.textContent = t; document.head.appendChild(s); }
   // Indonesia (Bali) plan help: a pick badge on 3 GB / 30 days and a rough data guide under the table
@@ -139,22 +143,66 @@
     TRUST.forEach(function(t, i){ var li = document.createElement('li'); if (i === 0) li.className = 'tl-sr'; li.innerHTML = t; el.appendChild(li); });
     after.parentNode.insertBefore(el, after.nextSibling);
   }
+  var SHOP_N = ['Shopee', 'Tokopedia', 'Blibli', 'TikTok Shop'], SOC_N = ['Instagram', 'TikTok', 'Facebook'];
+  var SL = {
+    en: ['Our official marketplace stores', 'Follow us', 'Paying in Rupiah? Buy on ', ', ', ' or ', '.'],
+    id: ['Toko resmi kami di marketplace', 'Ikuti kami', 'Bayar pakai Rupiah? Beli di ', ', ', ' atau ', '.'],
+    de: ['Unsere offiziellen Marktplatz-Shops', 'Folgen Sie uns', 'Zahlung in Rupiah? Kaufen Sie bei ', ', ', ' oder ', '.'],
+    es: ['Nuestras tiendas oficiales en marketplaces', 'Síguenos', '¿Pagas en rupias? Compra en ', ', ', ' o ', '.'],
+    fr: ['Nos boutiques officielles sur les marketplaces', 'Suivez-nous', 'Vous payez en roupies ? Achetez sur ', ', ', ' ou ', '.'],
+    it: ['I nostri negozi ufficiali sui marketplace', 'Seguici', 'Paghi in rupie? Acquista su ', ', ', ' o ', '.'],
+    ja: ['公式マーケットプレイスストア', 'フォローする', 'ルピアでお支払いなら ', '、', '、または ', 'でどうぞ。'],
+    ko: ['공식 마켓플레이스 스토어', '팔로우하기', '루피아로 결제하시나요? ', ', ', ' 또는 ', '에서 구매하세요.'],
+    zh: ['我们的官方市场店铺', '关注我们', '用印尼盾支付？请在 ', '、', ' 或 ', ' 购买。']
+  };
+  var SUB = {
+    en: {official: 'Official store', toko: '5.0 / 5', rate: '4.8 / 5'},
+    id: {official: 'Toko resmi', toko: '5.0 / 5', rate: '4.8 / 5'},
+    de: {official: 'Offizieller Shop', toko: '5.0 / 5', rate: '4.8 / 5'},
+    es: {official: 'Tienda oficial', toko: '5.0 / 5', rate: '4.8 / 5'},
+    fr: {official: 'Boutique officielle', toko: '5.0 / 5', rate: '4.8 / 5'},
+    it: {official: 'Negozio ufficiale', toko: '5.0 / 5', rate: '4.8 / 5'},
+    ja: {official: '公式ストア', toko: '5.0 / 5', rate: '4.8 / 5'},
+    ko: {official: '공식 스토어', toko: '5.0 / 5', rate: '4.8 / 5'},
+    zh: {official: '官方店铺', toko: '5.0 / 5', rate: '4.8 / 5'}
+  };
   function stores(){
     if (document.getElementById('tlStore')) return;
-    var list = STORES.filter(function(s){ return s.url; });
-    if (!list.length) return;
+    var T = SL[lang] || SL.en, by = {};
+    STORES.forEach(function(s){ if (s.url) by[s.name] = s; });
     var box = document.createElement('div'); box.id = 'tlStore';
-    var h = document.createElement('div'); h.className = 'h'; h.textContent = 'Official Store Travelindo'; box.appendChild(h);
-    var row = document.createElement('div'); row.className = 'r';
-    list.forEach(function(s){
-      var a = document.createElement('a'); a.className = 'tl-sb'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.style.color = s.color;
-      if (s.path) a.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="' + s.path + '"/></svg>';
-      a.appendChild(document.createTextNode(s.name)); row.appendChild(a);
-    });
-    box.appendChild(row);
+    function group(title, names){
+      var list = names.map(function(n){ return by[n]; }).filter(Boolean);
+      if (!list.length) return;
+      var h = document.createElement('div'); h.className = 'h'; h.textContent = title; box.appendChild(h);
+      var row = document.createElement('div'); row.className = names === SOC_N ? 'r s' : 'r';
+      var soc = names === SOC_N;
+      list.forEach(function(s){
+        var a = document.createElement('a'); a.className = soc ? 'tl-sp' : 'tl-sb'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.style.setProperty('--c', s.color === '#000000' ? '#25F4EE' : s.color);
+        var ic = '<svg width="' + (soc ? 16 : 22) + '" height="' + (soc ? 16 : 22) + '" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="' + s.path + '"/></svg>';
+        if (soc) { a.innerHTML = ic; a.appendChild(document.createTextNode(s.name)); }
+        else {
+          var su = (SUB[lang] || SUB.en), st = (s.sub === 'rate' ? '\u2605 ' : s.sub === 'toko' ? '\u2605 ' : '') + su[s.sub];
+          a.setAttribute('aria-label', s.label + (s.pill ? ' ' + s.pill : '') + ', ' + st);
+          a.innerHTML = '<span class="ch" style="color:' + s.color + '">' + ic + '</span><span class="tx"><b></b><small></small></span>';
+          var b = a.querySelector('b'); b.appendChild(document.createTextNode(s.label));
+          if (s.pill) { var p = document.createElement('i'); p.textContent = s.pill; p.style.background = s.color; b.appendChild(p); }
+          a.querySelector('small').textContent = st;
+        }
+        row.appendChild(a);
+      });
+      box.appendChild(row);
+    }
+    group(T[0], SHOP_N); group(T[1], SOC_N);
+    if (!box.firstChild) return;
     var n = document.createElement('p'); n.className = 'n';
-    var l = document.createElement('a'); l.href = SHOPEE; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Buy on our Shopee store.';
-    n.appendChild(document.createTextNode('Paying in Rupiah? ')); n.appendChild(l); box.appendChild(n);
+    n.appendChild(document.createTextNode(T[2]));
+    var N = SHOP_N.filter(function(k){ return by[k]; });
+    N.forEach(function(k, i){
+      if (i) n.appendChild(document.createTextNode(i === N.length - 1 ? T[4] : T[3]));
+      var l = document.createElement('a'); l.href = by[k].url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = by[k].label + (by[k].pill ? ' ' + by[k].pill : ''); n.appendChild(l);
+    });
+    n.appendChild(document.createTextNode(T[5])); box.appendChild(n);
     var f = document.querySelector('footer'), w = f && (f.querySelector('.wrap') || f);
     if (w) w.insertBefore(box, w.firstChild); else document.body.appendChild(box);
   }
@@ -164,9 +212,18 @@
       '.tl-trust li{display:flex;align-items:flex-start;gap:6px}.tl-trust li:before{content:"";flex:none;width:14px;height:14px;margin-top:2px;background:var(--good,#6CE9A6);-webkit-mask:' + ck + ';mask:' + ck + '}' +
       '.tl-trust a{color:inherit;text-decoration:underline}.tl-trust li.tl-sr:before{display:none}.tl-trust .tl-gold{color:#F5A623;font-size:15px;line-height:1}.tl-trust li.tl-sr a{font-weight:700;color:var(--ink,inherit)}' +
       '.tl-pick{display:block;width:max-content;max-width:100%;margin:0 0 4px;font-size:10.5px;font-weight:700;line-height:1.25;color:#fff;background:var(--good,#067647);border-radius:8px;padding:3px 7px}.tl-guide{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--muted,#B7BBD8)}' +
-      '#tlStore{margin:0 0 28px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff}#tlStore .h{font-weight:700;font-size:18px;color:#fff;margin-bottom:12px}' +
-      '#tlStore .r{display:flex;flex-wrap:wrap;gap:12px}#tlStore a.tl-sb{display:inline-flex;align-items:center;gap:8px;height:40px;box-sizing:border-box;padding:8px 14px;margin:0;background:#fff;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none}' +
-      '#tlStore a.tl-sb:hover{filter:brightness(.95)}#tlStore .n{margin:12px 0 0;font-size:13px;color:#C7CCEE}#tlStore .n a{color:#fff;margin:0;font-size:13px;text-decoration:underline}');
+      '#tlStore{margin:0 0 28px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff}#tlStore .h{font-weight:700;font-size:18px;color:#fff;margin-bottom:14px}#tlStore .r+.h{margin-top:24px}' +
+      '#tlStore .r{display:flex;flex-wrap:wrap;gap:12px}' +
+      '#tlStore a.tl-sb{display:flex;align-items:center;gap:12px;min-width:200px;box-sizing:border-box;padding:12px 16px;margin:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:#fff;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}' +
+      '#tlStore a.tl-sb:hover,#tlStore a.tl-sb:focus-visible{transform:translateY(-2px);background:rgba(255,255,255,.09);border-color:var(--c);box-shadow:0 6px 22px -6px var(--c);outline:none}' +
+      '#tlStore .ch{flex:none;width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center}' +
+      '#tlStore .tx{display:flex;flex-direction:column;gap:2px;min-width:0}#tlStore .tx b{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;color:#fff;line-height:1.2}' +
+      '#tlStore .tx b i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#fff;border-radius:6px;padding:2px 6px;line-height:1.3}#tlStore .tx small{font-size:12.5px;color:#B7BBD8;line-height:1.3}' +
+      '#tlStore a.tl-sp{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;margin:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}' +
+      '#tlStore a.tl-sp svg{color:var(--c)}#tlStore a.tl-sp:hover,#tlStore a.tl-sp:focus-visible{transform:translateY(-2px);border-color:var(--c);box-shadow:0 6px 18px -6px var(--c);outline:none}' +
+      '@media(max-width:600px){#tlStore .h+.r:not(.s){display:grid;grid-template-columns:1fr}#tlStore .r.s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#tlStore a.tl-sp{justify-content:center;padding:9px 6px;font-size:13px;gap:6px}}' +
+      '@media(prefers-reduced-motion:reduce){#tlStore a{transition:none!important;transform:none!important}}' +
+      '#tlStore .n{margin:12px 0 0;font-size:13px;color:#C7CCEE}#tlStore .n a{color:#fff;margin:0;font-size:13px;text-decoration:underline}');
     addTrust(document.getElementById('planGuide') || document.getElementById('pgrid'));
     var t = document.querySelector('tr[data-pkg]'); t = t && t.closest('.tablewrap');
     if (t) { var cta = document.querySelector('a.cta[href*="#d/indonesia"]'); addTrust(cta ? bali(t) : t); }
