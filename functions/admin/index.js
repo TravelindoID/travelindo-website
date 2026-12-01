@@ -24,6 +24,7 @@ dialog{border:1px solid var(--border);border-radius:14px;background:var(--surfac
 dialog .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border)}
 dialog dl{display:grid;grid-template-columns:180px 1fr;gap:6px 12px;padding:14px 16px;margin:0}dialog dt{color:var(--muted)}dialog dd{margin:0;word-break:break-all}
 dialog button{font:inherit;border:1px solid var(--border);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.rvt{white-space:normal!important;min-width:260px;max-width:420px}td button.act{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer;margin-right:4px}td button.act:disabled{opacity:.5;cursor:wait}
 .empty{padding:30px;text-align:center;color:var(--muted)}
 </style></head><body>
 <header><h1>Travelindo orders</h1><span id="sub">Loading…</span></header>
@@ -44,6 +45,8 @@ dialog button{font:inherit;border:1px solid var(--border);background:var(--bg);c
 <div class="wrap"><table><thead><tr>
  <th>Date (WIB)</th><th>Customer email</th><th>Plan</th><th class="num">Paid</th><th>eSIM at Airalo</th><th>Airalo order</th><th>ICCID</th><th>Email sent to</th><th>QR shown</th><th>eSIM status</th><th class="num">Data left</th><th>Expires</th>
 </tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>No orders found.</div></div>
+<section id="rvSec" style="margin-top:28px"><h2 style="font-size:17px;margin:0 0 10px">Reviews <span id="rvSub" class="dim" style="font-weight:400;font-size:13px"></span></h2>
+<div class="wrap"><table style="min-width:1000px"><thead><tr><th>Date (WIB)</th><th>Order</th><th>Email</th><th>Plan</th><th>Stars</th><th>Review</th><th>Status</th><th>Gift</th><th>Actions</th></tr></thead><tbody id="rvRows"></tbody></table><div id="rvEmpty" class="empty" hidden>No reviews yet.</div></div></section>
 </main>
 <dialog id="dlg"><div class="hd"><b id="dTitle">Order</b><button id="dClose">Close</button></div><dl id="dBody"></dl></dialog>
 <script>
@@ -72,7 +75,20 @@ $('dClose').onclick=function(){$('dlg').close()};
 $('go').onclick=load;$('q').addEventListener('keydown',function(e){if(e.key==='Enter')load()});$('f').onchange=load;
 $('csv').onclick=function(){var k=Object.keys(LABELS);var lines=[k.map(function(x){return LABELS[x]}).join(',')].concat(items.map(function(r){return k.map(function(x){var v=r[x]==null?'':String(r[x]);return /[",\\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}));
  var b=new Blob([lines.join('\\n')],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='travelindo-orders.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
-load();
+function loadReviews(){
+  fetch('/api/admin-reviews',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
+    var it=d.items||[];$('rvSub').textContent='('+it.length+(it.some(function(r){return r.status==='new'})?', '+it.filter(function(r){return r.status==='new'}).length+' new':'')+')';
+    $('rvRows').innerHTML=it.map(function(r){var st=r.status==='approved'?'<span class="tag ok">Shown on site</span>':r.status==='hidden'?'<span class="tag bad">Hidden</span>':'<span class="tag warn">New</span>';
+      var gift=r.gift_sent_at?'<span class="tag ok">Sent</span> <span class="dim">'+dt(r.gift_sent_at)+'</span>':'<span class="tag warn">To send</span>';
+      var who=[r.first_name,r.country,r.used_in].filter(Boolean).map(esc).join(' · ');
+      var btn=function(a,l,off){return '<button class="act" data-id="'+r.id+'" data-a="'+a+'"'+(off?' disabled':'')+'>'+l+'</button>'};
+      return '<tr style="cursor:default"><td>'+dt(r.created_at)+'</td><td>'+esc(r.payment_id)+'</td><td>'+esc(r.email)+'</td><td>'+esc(r.plan_name)+'</td><td style="color:#F5A623;letter-spacing:1px">'+'\u2605'.repeat(r.stars)+'<span class="dim">'+'\u2605'.repeat(5-r.stars)+'</span></td><td class="rvt">'+esc(r.text||'(no text)')+(who?'<div class="dim" style="font-size:12px">'+who+(r.show_name?'':' · name hidden')+'</div>':'')+'</td><td>'+st+'</td><td>'+gift+'</td><td>'+btn('approve','Approve',r.status==='approved')+btn('hide','Hide',r.status==='hidden')+btn('gift_sent','Mark gift sent',!!r.gift_sent_at)+'</td></tr>'}).join('');
+    $('rvEmpty').hidden=it.length>0;
+  }).catch(function(){$('rvSub').textContent='(could not load)'});
+}
+$('rvRows').addEventListener('click',function(e){var b=e.target.closest('button.act');if(!b)return;b.disabled=true;
+  fetch('/api/admin-reviews',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({id:+b.dataset.id,action:b.dataset.a})}).then(function(){loadReviews()},function(){b.disabled=false})});
+load();loadReviews();
 </script></body></html>`;
 
 export async function onRequestGet({ request, env }) {
