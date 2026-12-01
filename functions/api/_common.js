@@ -32,10 +32,26 @@ export const SCHEMA = [
   )`,
   `CREATE INDEX IF NOT EXISTS idx_orders_created ON orders(created_at)`,
   `CREATE INDEX IF NOT EXISTS idx_orders_iccid ON orders(iccid)`,
-  `CREATE INDEX IF NOT EXISTS idx_orders_email ON orders(email)`
+  `CREATE INDEX IF NOT EXISTS idx_orders_email ON orders(email)`,
+  `CREATE TABLE IF NOT EXISTS reviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    payment_id TEXT NOT NULL UNIQUE,
+    stars INTEGER NOT NULL,
+    text TEXT,
+    used_in TEXT,
+    first_name TEXT,
+    country TEXT,
+    show_name INTEGER DEFAULT 0,
+    lang TEXT,
+    plan_name TEXT,
+    created_at TEXT,
+    status TEXT DEFAULT 'new',
+    gift_sent_at TEXT
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_reviews_status ON reviews(status, created_at)`
 ];
 
-const EXTRA_COLS = ['approval_state TEXT', 'approval_at TEXT', 'notified_at TEXT', 'customer_name TEXT', 'card TEXT', 'billing_country TEXT', 'risk_score REAL'];
+const EXTRA_COLS = ['approval_state TEXT', 'approval_at TEXT', 'notified_at TEXT', 'customer_name TEXT', 'card TEXT', 'billing_country TEXT', 'risk_score REAL', 'thanks_sent_at TEXT'];
 let ready = false;
 export async function ensureSchema(db) {
   if (ready) return;
@@ -64,6 +80,8 @@ export const MAKE_HOOK = 'https://hook.eu1.make.com/42yp8vs8n35uxn8d80k1vexam1hn
 export const OWNER_EMAIL = ['cs@hotelmurah.com', 'ayya.yurizal2006@gmail.com'];
 export async function sendEmail(env, to, subject, html) {
   const list = Array.isArray(to) ? to : [to];
+  // Local testing: MAKE_DRY_RUN=1 logs instead of calling Make.
+  if (env.MAKE_DRY_RUN) { for (const addr of list) console.log('[DRY-RUN email] to=' + addr + ' subject=' + subject); return true; }
   let ok = true;
   for (const addr of list) {
     const r = await fetch(MAKE_HOOK, { method: 'POST', headers: { 'content-type': 'application/json' },
@@ -71,6 +89,14 @@ export async function sendEmail(env, to, subject, html) {
     ok = ok && r.ok;
   }
   return ok;
+}
+
+// ---- Review link token: HMAC-SHA256("review:" + payment_id) with INGEST_KEY, base64url, first 22 chars ----
+export async function reviewToken(env, paymentId) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.INGEST_KEY), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('review:' + paymentId)));
+  let bin = ''; for (const b of sig) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '').slice(0, 22);
 }
 
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
