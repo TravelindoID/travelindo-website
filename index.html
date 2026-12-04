@@ -621,6 +621,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
     <label class="check" id="checkBox"><input type="checkbox" id="cPhone"> <span>My phone supports eSIM and is unlocked.</span></label>
     <p class="howcheck">Not sure? Dial <b>*#06#</b>. If you see an <b>EID</b>, you're good. <a href="#compat" data-close>More ways to check</a></p>
     <div class="err" id="coErr" role="alert"></div>
+    <input type="text" id="fWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <button class="btn" type="submit" id="coGo">Continue to payment</button>
     <p class="paynote hide" id="payNote"></p>
     <ul class="assure"><li>Secure checkout</li><li>QR code by email within 2 hours</li></ul>
@@ -1723,7 +1724,7 @@ function travelindoStart(LIVE){
     go.textContent = (whopPlan(p) || CONFIG.checkoutUrls[p.id]) ? 'Continue to payment · ' + money(p.price) : 'Continue · ' + money(p.price);
     $('payNote').classList.add('hide');
     showPanel('coForm');
-    var dlg = $('buyDialog'); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    var dlg = $('buyDialog'); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); window.__coOpen = Date.now();
     setTimeout(function(){ if (!$('fEmail').value) $('fEmail').focus(); }, 30);
   }
   function closeBuy(){ stopPolling(); endWhop(); var dlg = $('buyDialog'); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
@@ -1745,6 +1746,18 @@ function travelindoStart(LIVE){
   }
   function payFail(){ var w = $('payLoading'); if (w) w.remove(); $('whopMount').style.minHeight = '0'; $('payErr').textContent = 'The secure checkout could not load. Check your connection and try again, or email us.'; }
   function endWhop(){ try { if (whopSession && whopSession.destroy) whopSession.destroy(); } catch (e) {} whopSession = null; }
+  /* invisible bot check before the checkout opens (stops card-testing bots; lets people through if it can't reach the server) */
+  function gateCheckout(cb){
+    var go = $('coGo'); go.disabled = true;
+    var done = false;
+    function fin(ok, msg){ if (done) return; done = true; go.disabled = false; if (ok) cb(); else $('coErr').textContent = msg || 'Please try again in a few minutes.'; }
+    setTimeout(function(){ fin(true); }, 4000);
+    var hp = document.getElementById('fWeb');
+    fetch('/api/checkout-gate', { method: 'POST', body: new URLSearchParams({ hp: hp ? hp.value : '', ms: String(Date.now() - (window.__coOpen || 0)) }) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){ fin(!d || d.ok !== false, d && d.msg); })
+      .catch(function(){ fin(true); });
+  }
   function startWhop(planId, email){
     showPanel('coPay'); $('payErr').textContent = '';
     if (window.tlTrack && sel) tlTrack('InitiateCheckout', tlAd(sel));
@@ -1886,7 +1899,7 @@ function travelindoStart(LIVE){
     var planId = whopPlan(sel.p), url = CONFIG.checkoutUrls[sel.p.id];
     sel.details = { email: email };
     sendDetails({ email: email });
-    if (planId) { startWhop(planId, email); }
+    if (planId) { gateCheckout(function(){ startWhop(planId, email); }); }
     else if (url) { window.open(url, '_blank', 'noopener'); closeBuy(); }
     else { var n = $('payNote'); n.textContent = 'Online payment for this plan opens soon. Please check back shortly, or email us for help.'; n.classList.remove('hide'); }
   });
@@ -2043,7 +2056,7 @@ function travelindoStart(LIVE){
     if (!pay) return;
     try { sessionStorage.removeItem('tl_pending'); } catch (e) {}
     sel = d && p ? { d: d, p: p, details: { email: pend.e } } : null;
-    var dlg = $('buyDialog'); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    var dlg = $('buyDialog'); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); window.__coOpen = Date.now();
     paymentDone(pay);
   })();
 }
