@@ -132,8 +132,6 @@
   function bali(table){
     if (!table || table.querySelector('.tl-guide')) return table;
     var h = function(k){ return HELP[k][lang] || HELP[k].en; };
-    var row = document.querySelector('tr[data-pkg="indotel-30days-3gb"]');
-    if (row && row.cells.length) { var b = document.createElement('div'); b.className = 'tl-pick'; b.textContent = h('badge'); row.cells[0].insertBefore(b, row.cells[0].firstChild); }
     var p = document.createElement('p'); p.className = 'tl-guide'; p.textContent = h('guide');
     table.parentNode.insertBefore(p, table.nextSibling); return p;
   }
