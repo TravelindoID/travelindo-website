@@ -1200,17 +1200,17 @@ var CATALOG = {
     { slug:"indonesia", name:"Indonesia", kind:"local", note:"Networks: 3SinyalKuatHemat(Hutchinson) (5G), Indosat (5G), Telkomsel (5G).", cross:"asia",
       packages:[
         ["fixed",7,2.99,"1 GB","indotel-7days-1gb"],
-        ["fixed",15,5.99,"2 GB","indotel-15days-2gb"],
-        ["fixed",30,6.99,"3 GB","indotel-30days-3gb"],
+        ["fixed",15,5.25,"2 GB","indotel-15days-2gb"],
+        ["fixed",30,6.38,"3 GB","indotel-30days-3gb"],
         ["fixed",30,9.90,"5 GB","indotel-30days-5gb"],
         ["fixed",30,14.00,"10 GB","indotel-30days-10gb"],
         ["fixed",30,20.00,"20 GB","indotel-30days-20gb"],
-        ["unlimited",3,9.99,"","indotel-3days-unlimited"],
-        ["unlimited",5,17.99,"","indotel-5days-unlimited"],
-        ["unlimited",7,23.19,"","indotel-7days-unlimited"],
-        ["unlimited",10,32.99,"","indotel-10days-unlimited"],
-        ["unlimited",15,43.49,"","indotel-15days-unlimited"],
-        ["unlimited",30,56.24,"","indotel-30days-unlimited"]] },
+        ["unlimited",3,8.25,"","indotel-3days-unlimited"],
+        ["unlimited",5,14.25,"","indotel-5days-unlimited"],
+        ["unlimited",7,20.25,"","indotel-7days-unlimited"],
+        ["unlimited",10,25.50,"","indotel-10days-unlimited"],
+        ["unlimited",15,36.00,"","indotel-15days-unlimited"],
+        ["unlimited",30,51.75,"","indotel-30days-unlimited"]] },
     { slug:"asia", name:"Asia", kind:"regional", note:"One eSIM for travel across Asia.",
       // Source: airalo.com Asia "Countries + Networks" list, screenshots from owner 2026-10-06 (16 of 18 listed; 2 unreadable, left out)
       coverage:{ fixed:{}, unlimited:{
@@ -1575,9 +1575,9 @@ function travelindoStart(LIVE){
   (function deal(){
     var d = bySlug['indonesia'] || bySlug['thailand'] || dests[0], isBali = d.slug === 'indonesia'; if (!d) { $('deal').classList.add('hide'); return; }
     var pick = function(fn){ return d.packages.filter(fn).sort(function(a,b){ return a.price - b.price; })[0]; };
-    var rows = isBali ? [ pick(function(p){ return p.type === 'fixed' && p.gb === 1 && p.days === 7; }),
-                 pick(function(p){ return p.type === 'fixed' && p.gb === 3 && p.days === 30; }),
-                 pick(function(p){ return p.type === 'fixed' && p.gb === 10 && p.days === 30; }) ].filter(Boolean)
+    var rows = isBali ? [ pick(function(p){ return p.type === 'fixed' && p.gb === 5 && p.days === 30; }),
+                 pick(function(p){ return p.type === 'fixed' && p.gb === 10 && p.days === 30; }),
+                 pick(function(p){ return p.type === 'fixed' && p.gb === 1 && p.days === 7; }) ].filter(Boolean)
                  : [ pick(function(p){ return p.type === 'fixed' && p.gb === 5 && p.days === 30; }),
                  pick(function(p){ return p.type === 'unlimited' && p.days === 7; }),
                  pick(function(p){ return p.type === 'fixed'; }) ].filter(Boolean)
@@ -1645,7 +1645,6 @@ function travelindoStart(LIVE){
       var c = el('button', 'plan'); c.type = 'button';
       if (p === bestVal) { c.classList.add('feat'); c.appendChild(el('span', 'badge', 'Best value')); }
       else if (p === cheapest) { c.appendChild(el('span', 'badge alt', 'Lowest price')); }
-      if (d.slug === 'indonesia' && p.type === 'fixed' && p.gb === 3 && p.days === 30) { c.classList.add('recd'); c.appendChild(el('span', 'pick', 'Our pick for a 1–2 week trip')); }
       c.appendChild(el('span', 'gb', p.main));
       if (p.extra) c.appendChild(el('span', 'extra', '+ ' + p.extra));
       c.appendChild(el('span', 'dy', p.days + ' days'));
