@@ -1,0 +1,42 @@
+# Travelindo eSIM
+
+> Travelindo (travelindoesim.com) sells prepaid travel eSIMs for 13 countries plus Asia, Europe and Global regional plans. Travel eSIM by Hotelmurah. Buy online, get the QR code by email within 2 hours, install on an eSIM-compatible phone and get mobile data when you land. Prices are shown in USD and other currencies; check the live price at checkout. Support: cs@hotelmurah.com.
+
+The site is available in English, Indonesian and other languages (for example /id/ for Indonesian).
+
+## Destination eSIM plans
+- [Indonesia & Bali eSIM](https://travelindoesim.com/esim/indonesia/): data plans and unlimited plans for Bali, Jakarta, Lombok and the rest of Indonesia
+- [Japan eSIM](https://travelindoesim.com/esim/japan/)
+- [Singapore eSIM](https://travelindoesim.com/esim/singapore/)
+- [Malaysia eSIM](https://travelindoesim.com/esim/malaysia/)
+- [Thailand eSIM](https://travelindoesim.com/esim/thailand/)
+- [Vietnam eSIM](https://travelindoesim.com/esim/vietnam/)
+- [South Korea eSIM](https://travelindoesim.com/esim/south-korea/)
+- [Asia regional eSIM](https://travelindoesim.com/esim/asia/)
+- [Europe regional eSIM](https://travelindoesim.com/esim/europe/)
+- [Global eSIM](https://travelindoesim.com/esim/global/)
+- [All destinations](https://travelindoesim.com/esim/)
+
+## Travel guides
+- [Indonesia eSIM guide](https://travelindoesim.com/guide/indonesia-esim/)
+- [How much data do you need in Bali?](https://travelindoesim.com/guide/how-much-data-bali/)
+- [Bali airport SIM vs eSIM](https://travelindoesim.com/guide/bali-airport-sim-vs-esim/)
+- [Singapore eSIM guide](https://travelindoesim.com/guide/best-esim-for-singapore/)
+- [Malaysia eSIM guide](https://travelindoesim.com/guide/best-esim-for-malaysia/)
+- [Japan eSIM guide](https://travelindoesim.com/guide/best-esim-for-japan/)
+- [Thailand eSIM guide](https://travelindoesim.com/guide/thailand-esim/)
+- [Vietnam eSIM guide](https://travelindoesim.com/guide/vietnam-esim/)
+- [South Korea eSIM guide](https://travelindoesim.com/guide/south-korea-esim/)
+- [eSIM hotspot for laptops on business trips](https://travelindoesim.com/guide/esim-hotspot-laptop-business-travel/)
+- [eSIM vs pocket Wi-Fi](https://travelindoesim.com/guide/esim-vs-pocket-wifi/)
+- [eSIM vs roaming](https://travelindoesim.com/guide/esim-vs-roaming/)
+- [Does my phone support eSIM?](https://travelindoesim.com/guide/esim-compatible-phones/)
+- [Install an eSIM on iPhone](https://travelindoesim.com/guide/install-esim-iphone/)
+- [Install an eSIM on Android](https://travelindoesim.com/guide/install-esim-android/)
+- [All guides](https://travelindoesim.com/guide/)
+
+## Help
+- [Check remaining data](https://travelindoesim.com/check-data/)
+- [Find your eSIM number (ICCID)](https://travelindoesim.com/guide/find-iccid/)
+- [Refund policy](https://travelindoesim.com/refund.html)
+- [Terms](https://travelindoesim.com/terms.html)
