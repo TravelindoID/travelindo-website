@@ -1,7 +1,7 @@
 /* Travelindo currency display. Plans are priced in USD; other currencies are shown as estimates. */
 window.TLC = (function(){
-  var LANGCUR = { en:'USD', id:'IDR', zh:'CNY', fr:'EUR', it:'EUR', es:'EUR', de:'EUR', ja:'JPY', ko:'KRW' };
-  var LOCALE = { en:'en-US', id:'id-ID', zh:'zh-CN', fr:'fr-FR', it:'it-IT', es:'es-ES', de:'de-DE', ja:'ja-JP', ko:'ko-KR' };
+  var LANGCUR = { en:'USD', id:'IDR', zh:'CNY', fr:'EUR', it:'EUR', es:'EUR', de:'EUR', ja:'JPY', ko:'KRW', nl:'EUR' };
+  var LOCALE = { en:'en-US', id:'id-ID', zh:'zh-CN', fr:'fr-FR', it:'it-IT', es:'es-ES', de:'de-DE', ja:'ja-JP', ko:'ko-KR', nl:'nl-NL' };
   var LIST = ['USD','EUR','GBP','IDR','CNY','JPY','KRW','SGD','MYR','THB','AUD'];
   var NODEC = { IDR:1, JPY:1, KRW:1 };
   var lang = window.TL_LANG || (document.documentElement.lang || 'en').slice(0, 2);

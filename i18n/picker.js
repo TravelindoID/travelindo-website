@@ -3,11 +3,11 @@
   var LANGS = [['en','English','EN'],['id','Bahasa Indonesia','ID'],['zh','简体中文','中文'],['fr','Français','FR'],['it','Italiano','IT'],['ja','日本語','日本語'],['ko','한국어','한국어'],['es','Español','ES'],['de','Deutsch','DE']];
   var CURNAME = { USD:'US dollar', EUR:'Euro', GBP:'British pound', IDR:'Indonesian rupiah', CNY:'Chinese yuan', JPY:'Japanese yen', KRW:'South Korean won', SGD:'Singapore dollar', MYR:'Malaysian ringgit', THB:'Thai baht', AUD:'Australian dollar' };
   var SYM = { USD:'$', EUR:'€', GBP:'£', IDR:'Rp', CNY:'¥', JPY:'¥', KRW:'₩', SGD:'S$', MYR:'RM', THB:'฿', AUD:'A$' };
-  var HEAD = { en:['Language','Currency'], id:['Bahasa','Mata uang'], zh:['语言','货币'], fr:['Langue','Devise'], it:['Lingua','Valuta'], ja:['言語','通貨'], ko:['언어','통화'], es:['Idioma','Moneda'], de:['Sprache','Währung'] };
+  var HEAD = { en:['Language','Currency'], id:['Bahasa','Mata uang'], zh:['语言','货币'], fr:['Langue','Devise'], it:['Lingua','Valuta'], ja:['言語','通貨'], ko:['언어','통화'], es:['Idioma','Moneda'], de:['Sprache','Währung'], nl:['Taal','Valuta'] };
   var LCODES = LANGS.map(function(l){ return l[0]; });
   var cur = window.TL_LANG || 'en';
   function urlFor(code){
-    var path = location.pathname.replace(/^\/(id|zh|fr|it|ja|ko|es|de)(\/|$)/, '/');
+    var path = location.pathname.replace(/^\/(id|zh|fr|it|ja|ko|es|de|nl)(\/|$)/, '/');
     return (code === 'en' ? '' : '/' + code) + path + location.hash;
   }
   var css = '.tlp{position:relative;display:inline-block;font-family:inherit}'
@@ -31,7 +31,7 @@
   var CHEV = svg('<path d="m6 9 6 6 6-6"/>', 14).replace('<svg', '<svg class="chev"');
   var CHECK = svg('<path d="M20 6 9 17l-5-5"/>').replace('<svg', '<svg class="ck"');
   function build(host){
-    var T = window.TLC, c = T ? T.cur() : 'USD', L = LANGS.filter(function(l){ return l[0] === cur; })[0] || LANGS[0], H = HEAD[cur] || HEAD.en;
+    var T = window.TLC, c = T ? T.cur() : 'USD', L = LANGS.filter(function(l){ return l[0] === cur; })[0] || (cur === 'nl' ? ['nl','Nederlands','NL'] : LANGS[0]), H = HEAD[cur] || HEAD.en;
     host.className = 'tlp'; host.setAttribute('data-notr', '');
     host.innerHTML = '<button type="button" class="tlp-btn" aria-haspopup="true" aria-expanded="false" aria-label="' + H[0] + ' / ' + H[1] + '">' + GLOBE
       + '<span class="full">' + L[1] + '</span><span class="short">' + L[2] + '</span><span class="sep">·</span><span>' + c + '</span>' + CHEV + '</button>'
