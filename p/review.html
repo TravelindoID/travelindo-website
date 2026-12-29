@@ -106,7 +106,7 @@ main ol li,main ul li{margin:6px 0}
 <main><div class="wrap rv">
 <div id="nolink" hidden>
 <h1>Review your eSIM</h1>
-<p class="lead">Reviews are for Travelindo customers. Please use the link in your eSIM email. Questions? <a href="mailto:cs@hotelmurah.com">cs@hotelmurah.com</a></p>
+<p class="lead">Reviews are for Travelindo customers only. After your trip, open our email &ldquo;Your Travelindo eSIM is on the way&rdquo; and tap &ldquo;Rate your eSIM&rdquo;. Can&rsquo;t find it? Email us. Questions? <a href="mailto:cs@hotelmurah.com">cs@hotelmurah.com</a></p>
 </div>
 <div id="done" class="thanks" hidden>
 <div class="big" aria-hidden="true">&#127881;</div>
@@ -116,6 +116,7 @@ main ol li,main ul li{margin:6px 0}
 </div>
 <form id="form" hidden novalidate>
 <h1>How is your eSIM?</h1>
+<p class="small" style="margin-top:0">For Travelindo customers only. If we approve your review, our website shows your stars, your text and your plan, plus your first name and country only if you tick the box below.</p>
 <div class="badge"><i aria-hidden="true">&#10003;</i><span id="badgeTxt">Verified purchase</span></div>
 <div class="lab" id="starLab">Your rating</div>
 <div class="stars" id="stars" role="radiogroup" aria-labelledby="starLab"></div>
@@ -127,7 +128,7 @@ main ol li,main ul li{margin:6px 0}
 <select id="used"><option>Bali</option><option>Jakarta</option><option>Lombok</option><option>Other Indonesia</option><option>Other country</option></select>
 <div class="row2" style="margin-top:18px"><div><label for="fn" style="margin-top:0">First name</label><input type="text" id="fn" maxlength="40" autocomplete="given-name"></div>
 <div><label for="ct" style="margin-top:0">Country</label><input type="text" id="ct" maxlength="40" autocomplete="country-name"></div></div>
-<label class="chk"><input type="checkbox" id="show" checked> Show my first name</label>
+<label class="chk"><input type="checkbox" id="show"> Show my first name and country</label>
 <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="err" id="sendErr" role="alert" hidden>Sorry, we could not send your review. Please try again, or email cs@hotelmurah.com.</div>
 <button type="submit" class="cta" id="send">Send review &amp; get 1 GB free</button>

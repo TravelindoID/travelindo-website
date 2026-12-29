@@ -406,6 +406,8 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.dest,.plan{transition:none}}
 </style>
 <script src="/tl-pixel.js" defer></script>
+<script src="/tl-share.js" defer></script>
+<script src="/tl-thanks.js" defer></script>
 <script>(function(){try{var h=location.hash,d=document.documentElement;if(/^#(d|buy)\//.test(h)){d.classList.add('tl-deep','tl-boot');setTimeout(function(){d.classList.remove('tl-boot')},5000);addEventListener('hashchange',function(){if(!/^#(d|buy)\//.test(location.hash))d.classList.remove('tl-deep','tl-boot')})}}catch(e){}})()</script><style>html.tl-deep .hero,html.tl-deep #gridView{display:none}html.tl-boot main>section:not(#plans){display:none}</style>
 </head>
 <body>
@@ -1796,7 +1798,7 @@ function travelindoStart(LIVE){
   var pollTimer = null;
   function stopPolling(){ if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; } }
   function paymentDone(receiptId){
-    showPanel('coDone'); clearDetailsAfterPay();
+    showPanel('coDone'); clearDetailsAfterPay(); if (window.tlThanks) tlThanks.hide();
     if (window.tlTrack && sel && sel.p && receiptId) { var tk = 'tl_px_' + receiptId, seen = null; try { seen = localStorage.getItem(tk); localStorage.setItem(tk, '1'); } catch (e) {} if (!seen) tlTrack('Purchase', tlAd(sel), receiptId); }
     $('doneRef').textContent = receiptId || '—';
     $('donePlan').textContent = sel && sel.p ? (sel.d.name + ' eSIM · ' + (sel.p.type === 'unlimited' ? 'Unlimited data' : sel.p.data) + ' · ' + sel.p.days + ' days · ' + money(sel.p.price)) : '';
@@ -1805,6 +1807,7 @@ function travelindoStart(LIVE){
     var email = sel && sel.details && sel.details.email;
     $('doneNote').textContent = 'Your QR code is also sent by email to ' + (email || 'the email you used at checkout') + '. Questions? Email ' + CONFIG.supportEmail + ' with your order reference.';
     if (CONFIG.esimLookupUrl && receiptId) holdCheck(receiptId);
+    else if (window.tlThanks) tlThanks.show(sel);
     var byEmail = !(CONFIG.esimLookupUrl && receiptId);
     document.querySelectorAll('.qrWhere').forEach(function(s){ s.textContent = byEmail ? 'from your email' : 'above, or in your email'; });
     var sp = document.querySelector('#esimWait .spin'); if (sp) sp.classList.toggle('hide', byEmail);
@@ -1814,8 +1817,8 @@ function travelindoStart(LIVE){
   function holdCheck(receiptId){
     fetch('/api/hold-check', { method: 'POST', body: new URLSearchParams({ payment_id: receiptId }) })
       .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){ if (d && d.state === 'awaiting_approval') showHeld(); else pollEsim(receiptId, 0); })
-      .catch(function(){ pollEsim(receiptId, 0); });
+      .then(function(d){ if (d && d.state === 'awaiting_approval') showHeld(); else { if (window.tlThanks) tlThanks.show(sel); pollEsim(receiptId, 0); } })
+      .catch(function(){ if (window.tlThanks) tlThanks.show(sel); pollEsim(receiptId, 0); });
   }
   function showHeld(){
     stopPolling();
