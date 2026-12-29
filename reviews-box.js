@@ -80,7 +80,8 @@
   function start() {
     var m = location.pathname.match(/^\/(?:[a-z]{2}\/)?esim\/([a-z-]+)\/?$/);
     var shop = !!document.getElementById('pgrid');
-    if (!shop && !m) return;
+    var about = /^\/about\/?$/.test(location.pathname);
+    if (!shop && !m && !about) return;
     var slug = m ? m[1] : (location.hash.match(/^#d\/([a-z-]+)/) || [])[1];
     var pOwn = fetch('/api/reviews').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { return (d && d.items) || []; }).catch(function () { return []; });
     var pShopee = fetch('/reviews.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });

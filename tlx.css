@@ -37,3 +37,7 @@ main .tlx-ticket li:first-child{border-top:0}
 .tlx-offer button:focus-visible,.tlx-offer a:focus-visible{outline:3px solid #FFC24A;outline-offset:2px}
 
 @media (max-width:560px){.tlx-btns .tlx-btn{flex:1 1 100%}.tlx-share .cta{width:100%}.tlx-ticket li b{display:block}}
+
+/* Land-Ready box on guide pages */
+.tlx-lrbox{border:1px solid var(--line,var(--border,#ddd));border-radius:16px;padding:18px 20px;margin:28px 0}
+.tlx-lrbox p{margin:6px 0}
