@@ -91,12 +91,12 @@
 
   // Shop page: /#buy/<slug>/<package> opens that destination and the plan's checkout straight away
   function shopBuy(){
-    var m = location.hash.match(/^#buy\/([a-z-]+)\/([a-z0-9-]+)$/);
+    var m = location.hash.match(/^#buy\/([a-z-]+)\/([A-Za-z0-9-]+)$/);
     if (!m) return;
-    var slug = m[1], pkg = m[2], k = pkg.match(/(\d+)days?-(\d+gb|unlimited)$/);
+    var slug = m[1], pkg = m[2], k = pkg.match(/(\d+)days?-(\d+gb|unlimited|unl)$/i);
     location.hash = 'd/' + slug;
     if (!k) return;
-    var days = parseInt(k[1], 10), unl = k[2] === 'unlimited', gb = unl ? 0 : parseInt(k[2], 10), tries = 0;
+    var days = parseInt(k[1], 10), unl = /^unl/i.test(k[2]), gb = unl ? 0 : parseInt(k[2], 10), tries = 0;
     (function look(){
       if (++tries > 40) return;
       var grid = document.getElementById('pgrid');

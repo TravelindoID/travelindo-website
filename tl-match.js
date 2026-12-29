@@ -19,5 +19,13 @@
     h.textContent = MSG[key][0]; p.textContent = MSG[key][1];
     return true;
   }
-  if (!swap()) document.addEventListener('DOMContentLoaded', swap);
+  var sent = false;
+  function track(){
+    if (sent) return; sent = true;
+    try { if (window.tlTrackCustom) window.tlTrackCustom('LR_MessageMatch', { campaign: c }); } catch (e) {}
+  }
+  var done = swap();
+  // the pixel helper is deferred, so wait until it has run
+  function later(){ if (done || swap()) track(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
 })();

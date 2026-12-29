@@ -1764,21 +1764,22 @@ function travelindoStart(LIVE){
     var wait = el('p', 'co-wait', 'Loading secure checkout…'); wait.id = 'payLoading'; mount.appendChild(wait);
     var box = document.createElement('div'); box.id = 'whop-embedded-checkout'; mount.appendChild(box);
     var alt = document.createElement('p'); alt.className = 'co-alt'; alt.style.cssText = 'text-align:center;font-size:14px;margin:12px 0 0';
-    var a = document.createElement('a'); a.href = 'https://whop.com/checkout/' + encodeURIComponent(planId) + '/';
+    var a = document.createElement('a'); a.href = 'https://whop.com/checkout/' + encodeURIComponent(planId) + '/' + (window.tlUtmQuery ? tlUtmQuery() : '');
     a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Payment form not showing? Open secure checkout in a new tab';
     alt.appendChild(a); mount.parentNode.insertBefore(alt, mount.nextSibling);
     loadWhop(function(){
       try {
         var done = false;
         try { sessionStorage.setItem('tl_pending', JSON.stringify({ s: sel.d.slug, p: sel.p.id, e: email || '' })); } catch (e) {}
-        whopSession = window.WhopElements().checkout.create({
+        var attribution = window.tlAttribution ? tlAttribution() : null;
+        whopSession = window.WhopElements().checkout.create(Object.assign(attribution ? { attribution: attribution } : {}, {
           plan: planId,
           returnUrl: location.origin + location.pathname,
           buyerEmail: email || '',
           onReady: function(){ var w = $('payLoading'); if (w) w.remove(); },
           onError: function(){ payFail(); },
           onComplete: function(p){ if (done) return; if (p && p.result === 'payment') { done = true; paymentDone(p.paymentId || ''); } }
-        });
+        }));
         whopSession.create('checkout').mount(box);
         var tries = 0, t = setInterval(function(){ tries++; if (box.querySelector('iframe') || tries > 48) { var w = $('payLoading'); if (w) w.remove(); clearInterval(t); } }, 250);
       } catch (e) { payFail(); }

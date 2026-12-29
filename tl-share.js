@@ -1,8 +1,17 @@
 /* Travelindo: "Send to your travel group". Uses the phone's share sheet; without it the link opens WhatsApp. */
 (function(){
+  var sent = {};
+  function track(name){
+    if (sent[name]) return; sent[name] = true;
+    try { if (window.tlTrackCustom) window.tlTrackCustom(name, { page: location.pathname }); } catch (e) {}
+  }
+  document.querySelectorAll('a[href$="preflight-checklist.pdf"]').forEach(function(a){
+    a.addEventListener('click', function(){ track('LR_ChecklistDownload'); });
+  });
   document.querySelectorAll('[data-tlx-share]').forEach(function(a){
-    if (!navigator.share) return;
     a.addEventListener('click', function(e){
+      track('LR_ChecklistShare');
+      if (!navigator.share) return;
       e.preventDefault();
       var fallback = function(){ location.href = a.href; };
       try {

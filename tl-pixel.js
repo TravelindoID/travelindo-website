@@ -3,7 +3,11 @@
    Everywhere else: the pixel is on by default and the bar lets the visitor Decline (which switches it off).
    If the country can't be found, the stricter Accept-first rule is used.
    window.tlTrack(event, params, eventId) sends an event when tracking is allowed; otherwise it does nothing.
-   window.tlCookieSettings() shows the choice again (used by the Privacy Policy). */
+   window.tlCookieSettings() shows the choice again (used by the Privacy Policy).
+   window.tlTrackCustom(name, params) is the same for our own events (fbq 'trackCustom').
+   Campaign memory: utm_source/medium/campaign/content from the landing URL are kept in this browser for 30 days
+   (tl_utm = first touch, tl_utm_last = last touch), only when the cookie choice allows tracking. window.tlUtm() returns { first, last }. The last touch (else the
+   first) is added to AddToCart, InitiateCheckout and Purchase, and is passed on to the checkout. */
 (function(){
   var PIXEL_ID = '1846052306396019';
   var KEY = 'tl_ad_consent', GEO = 'tl_geo';
@@ -50,6 +54,41 @@
     withGeo(function(s){ cb(!s); });
   }
 
+  // ---- campaign memory (utm_*) ----
+  var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'], AGE = 30 * 864e5, mem = { first: null, last: null };
+  function readUtm(k){
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v && Date.now() - v.ts < AGE ? v : null; } catch (e) { return null; }
+  }
+  try {
+    var q = new URLSearchParams(location.search), rec = null;
+    UTM.forEach(function(k){ var v = q.get(k); if (v) (rec = rec || { ts: Date.now() })[k] = v.slice(0, 200); });
+    // only kept when the visitor's cookie choice allows tracking (same rule as the pixel)
+    if (rec) allowed(function(ok){
+      if (!ok) return;
+      mem.last = rec; mem.first = readUtm('tl_utm') || rec;
+      try {
+        if (!readUtm('tl_utm')) localStorage.setItem('tl_utm', JSON.stringify(rec));
+        localStorage.setItem('tl_utm_last', JSON.stringify(rec));
+      } catch (e) {}
+    });
+  } catch (e) {}
+  window.tlUtm = function(){ return { first: readUtm('tl_utm') || mem.first, last: readUtm('tl_utm_last') || mem.last }; };
+  function campaign(){
+    var out = {};
+    try { var u = window.tlUtm(), t = u.last || u.first; if (t) UTM.forEach(function(k){ if (t[k]) out[k] = t[k]; }); } catch (e) {}
+    return out;
+  }
+  // for the Whop checkout: the embedded checkout takes an "attribution" object, checkout links take utm_* in the address
+  window.tlAttribution = function(){
+    var c = campaign(), names = { utm_source: 'utmSource', utm_medium: 'utmMedium', utm_campaign: 'utmCampaign', utm_content: 'utmContent' }, a = null;
+    Object.keys(c).forEach(function(k){ (a = a || {})[names[k]] = c[k]; });
+    return a;
+  };
+  window.tlUtmQuery = function(){
+    var c = campaign(), q = Object.keys(c).map(function(k){ return k + '=' + encodeURIComponent(c[k]); }).join('&');
+    return q ? '?' + q : '';
+  };
+
   var loaded = false;
   function load(){
     if (loaded) { try { window.fbq('consent', 'grant'); } catch (e) {} return; }
@@ -62,13 +101,20 @@
   }
   function stop(){ if (loaded) { try { window.fbq('consent', 'revoke'); } catch (e) {} } }
 
-  window.tlTrack = function(ev, params, eventId){
+  var SALE = { AddToCart: 1, InitiateCheckout: 1, Purchase: 1 };
+  function send(kind, ev, params, eventId){
     allowed(function(ok){
       if (!ok) return;
       load();
-      try { window.fbq('track', ev, params || {}, eventId ? { eventID: String(eventId) } : undefined); } catch (e) {}
+      try { window.fbq(kind, ev, params, eventId ? { eventID: String(eventId) } : undefined); } catch (e) {}
     });
+  }
+  window.tlTrack = function(ev, params, eventId){
+    var p = params || {};
+    if (SALE[ev]) p = Object.assign({}, p, campaign());
+    send('track', ev, p, eventId);
   };
+  window.tlTrackCustom = function(name, params){ send('trackCustom', name, params || {}); };
 
   // mode 'ask' = Accept / Decline (pixel off until Accept); mode 'notice' = OK / Decline (pixel already on)
   function bar(mode){
