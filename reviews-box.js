@@ -2,15 +2,15 @@
 (function () {
   var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   var UI = {
-    en: ['What our customers say', 'out of 5', 'ratings', 'Translated from Indonesian', 'Shopee store rating', 'Verified buyer', 'Original language', '%n verified reviews on Travelindo'],
-    id: ['Kata pelanggan kami', 'dari 5', 'penilaian', '', 'Rating toko Shopee', 'Pembeli terverifikasi', 'Bahasa asli', '%n ulasan terverifikasi di Travelindo'],
-    de: ['Das sagen unsere Kunden', 'von 5', 'Bewertungen', 'Aus dem Indonesischen übersetzt', 'Shopee-Shopbewertung', 'Verifizierter Käufer', 'Originalsprache', '%n verifizierte Bewertungen bei Travelindo'],
-    es: ['Lo que dicen nuestros clientes', 'de 5', 'valoraciones', 'Traducido del indonesio', 'Valoración de la tienda en Shopee', 'Comprador verificado', 'Idioma original', '%n opiniones verificadas en Travelindo'],
-    fr: ['Ce que disent nos clients', 'sur 5', 'avis', 'Traduit de l\u2019indonésien', 'Note de la boutique Shopee', 'Acheteur vérifié', 'Langue d\u2019origine', '%n avis vérifiés sur Travelindo'],
-    it: ['Cosa dicono i nostri clienti', 'su 5', 'valutazioni', 'Tradotto dall\u2019indonesiano', 'Valutazione del negozio su Shopee', 'Acquirente verificato', 'Lingua originale', '%n recensioni verificate su Travelindo'],
-    ja: ['お客様の声', '5点満点', '件の評価', 'インドネシア語から翻訳', 'Shopeeストア評価', '購入者確認済み', '原文', 'Travelindoの購入者確認済みレビュー%n件'],
-    ko: ['고객 후기', '5점 만점', '개 평가', '인도네시아어에서 번역됨', 'Shopee 스토어 평점', '구매 확인', '원문', 'Travelindo 구매 확인 후기 %n개'],
-    zh: ['客户评价', '满分5分', '条评价', '译自印尼语', 'Shopee 店铺评分', '已验证买家', '原文', 'Travelindo 已验证评价 %n 条']
+    en: ['What our customers say', 'out of 5', 'ratings', 'Translated from Indonesian', 'Shopee store rating', 'Verified buyer', 'Original language', '%n verified reviews on Travelindo', 'Reviewers on our website are thanked with 1 GB of free data, whatever their rating.'],
+    id: ['Kata pelanggan kami', 'dari 5', 'penilaian', '', 'Rating toko Shopee', 'Pembeli terverifikasi', 'Bahasa asli', '%n ulasan terverifikasi di Travelindo', 'Pemberi ulasan di website kami mendapat hadiah data gratis 1 GB, apa pun penilaiannya.'],
+    de: ['Das sagen unsere Kunden', 'von 5', 'Bewertungen', 'Aus dem Indonesischen übersetzt', 'Shopee-Shopbewertung', 'Verifizierter Käufer', 'Originalsprache', '%n verifizierte Bewertungen bei Travelindo', 'Wer auf unserer Website bewertet, erhält als Dank 1 GB Daten gratis, unabhängig von der Bewertung.'],
+    es: ['Lo que dicen nuestros clientes', 'de 5', 'valoraciones', 'Traducido del indonesio', 'Valoración de la tienda en Shopee', 'Comprador verificado', 'Idioma original', '%n opiniones verificadas en Travelindo', 'Quienes opinan en nuestra web reciben 1 GB de datos gratis como agradecimiento, sea cual sea su valoración.'],
+    fr: ['Ce que disent nos clients', 'sur 5', 'avis', 'Traduit de l\u2019indonésien', 'Note de la boutique Shopee', 'Acheteur vérifié', 'Langue d\u2019origine', '%n avis vérifiés sur Travelindo', 'Les auteurs d\u2019avis sur notre site reçoivent 1 Go de données offert, quelle que soit leur note.'],
+    it: ['Cosa dicono i nostri clienti', 'su 5', 'valutazioni', 'Tradotto dall\u2019indonesiano', 'Valutazione del negozio su Shopee', 'Acquirente verificato', 'Lingua originale', '%n recensioni verificate su Travelindo', 'Chi lascia una recensione sul nostro sito riceve 1 GB di dati in omaggio, qualunque sia il voto.'],
+    ja: ['お客様の声', '5点満点', '件の評価', 'インドネシア語から翻訳', 'Shopeeストア評価', '購入者確認済み', '原文', 'Travelindoの購入者確認済みレビュー%n件', '当サイトでレビューを書いた方には、評価に関係なくお礼として1GBのデータを無料で差し上げています。'],
+    ko: ['고객 후기', '5점 만점', '개 평가', '인도네시아어에서 번역됨', 'Shopee 스토어 평점', '구매 확인', '원문', 'Travelindo 구매 확인 후기 %n개', '웹사이트에 후기를 남긴 분께는 평점과 관계없이 감사의 의미로 1GB 데이터를 무료로 드립니다.'],
+    zh: ['客户评价', '满分5分', '条评价', '译自印尼语', 'Shopee 店铺评分', '已验证买家', '原文', 'Travelindo 已验证评价 %n 条', '在我们网站留评的顾客，无论评分高低，都会获赠 1 GB 免费流量以示感谢。']
   };
   var U = UI[lang] || UI.en;
   var isPhone = window.matchMedia && window.matchMedia('(max-width:640px)').matches;
@@ -55,6 +55,7 @@
         c.appendChild(tags); g.appendChild(c);
       });
       box.appendChild(g);
+      if (own.length && U[8]) box.appendChild(el('p', 'tl-rvn', U[8]));
     }
     return box;
   }

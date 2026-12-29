@@ -8,7 +8,7 @@
   document.querySelectorAll('a[href$="preflight-checklist.pdf"]').forEach(function(a){
     a.addEventListener('click', function(){ track('LR_ChecklistDownload'); });
   });
-  document.querySelectorAll('[data-tlx-share]').forEach(function(a){
+  function bind(a){
     a.addEventListener('click', function(e){
       track('LR_ChecklistShare');
       if (!navigator.share) return;
@@ -19,5 +19,7 @@
           .catch(function(err){ if (!err || err.name !== 'AbortError') fallback(); });
       } catch (err) { fallback(); }
     });
-  });
+  }
+  document.querySelectorAll('[data-tlx-share]').forEach(bind);
+  window.tlShareBind = bind;
 })();
